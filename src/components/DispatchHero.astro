@@ -1,0 +1,124 @@
+---
+import { countdownDurationMs, site } from '../data/site';
+
+interface Props {
+  target: string;
+  origin: string;
+  loopParam?: string;
+  speedParam?: string;
+}
+
+const { target, origin, loopParam = site.loopParam, speedParam = site.speedParam } = Astro.props;
+
+const initialValues = {
+  days: '000',
+  hours: '00',
+  minutes: '00',
+  seconds: '00'
+};
+---
+
+<section id="dispatch" class="pb-20 pt-28 sm:pb-24 sm:pt-32">
+  <div
+    class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    data-dispatch-root
+    data-target={target}
+    data-origin={origin}
+    data-loop-param={loopParam}
+    data-speed-param={speedParam}
+    data-duration={countdownDurationMs}
+  >
+    <div class="overflow-hidden rounded-[2rem] border border-[#161616]/10 bg-white shadow-[0_28px_80px_rgba(22,22,22,0.08)]">
+      <div class="grid gap-0 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)]">
+        <div class="relative border-b border-[#161616]/8 px-5 py-6 sm:px-8 lg:border-b-0 lg:border-r lg:px-10 lg:py-8">
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-3 bg-[repeating-linear-gradient(90deg,#161616_0_12px,transparent_12px_22px)] opacity-10"></div>
+          <span class="inline-flex rounded-full border border-[#161616]/10 bg-[#161616]/4 px-4 py-2 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-[#6b655f]">
+            {site.heroEyebrow}
+          </span>
+
+          <h1 class="mt-6 max-w-[10ch] font-display text-[2.6rem] font-bold uppercase leading-[0.94] tracking-[-0.03em] text-[#161616] sm:text-[4rem] lg:text-[4.9rem]">
+            {site.heroTitle}
+          </h1>
+
+          <p class="mt-6 max-w-3xl text-base leading-8 text-[#5b5650]">
+            {site.heroCopy}
+          </p>
+
+          <div class="mt-8 grid gap-3 sm:grid-cols-4">
+            <div class="rounded-[1.3rem] border border-[#161616]/10 bg-[#fcfaf4] px-4 py-4 text-center">
+              <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Days</p>
+              <p class="mt-3 font-display text-[2.25rem] font-bold uppercase leading-none tracking-[0.04em] text-[#161616] tabular-nums" data-unit-value="days">{initialValues.days}</p>
+            </div>
+            <div class="rounded-[1.3rem] border border-[#161616]/10 bg-[#fcfaf4] px-4 py-4 text-center">
+              <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Hours</p>
+              <p class="mt-3 font-display text-[2.25rem] font-bold uppercase leading-none tracking-[0.04em] text-[#161616] tabular-nums" data-unit-value="hours">{initialValues.hours}</p>
+            </div>
+            <div class="rounded-[1.3rem] border border-[#161616]/10 bg-[#fcfaf4] px-4 py-4 text-center">
+              <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Minutes</p>
+              <p class="mt-3 font-display text-[2.25rem] font-bold uppercase leading-none tracking-[0.04em] text-[#161616] tabular-nums" data-unit-value="minutes">{initialValues.minutes}</p>
+            </div>
+            <div class="rounded-[1.3rem] border border-[#161616]/10 bg-[#fcfaf4] px-4 py-4 text-center">
+              <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Seconds</p>
+              <p class="mt-3 font-display text-[2.25rem] font-bold uppercase leading-none tracking-[0.04em] text-[#161616] tabular-nums" data-unit-value="seconds">{initialValues.seconds}</p>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-[1.5rem] border border-dashed border-[#161616]/12 bg-[#fcfaf4] p-4 sm:p-5">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Dispatch status</p>
+                <p class="mt-2 font-display text-2xl font-bold uppercase tracking-[0.04em] text-[#161616]" data-status-label>Scheduled</p>
+                <p class="mt-2 text-sm leading-6 text-[#5b5650]" data-status-copy>Dispatch window is waiting for release.</p>
+              </div>
+              <div>
+                <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">Local launch time</p>
+                <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.04em] text-[#161616]" data-local-launch>Resolving...</p>
+                <p class="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[#6b655f]">{site.launchDisplay}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a class="inline-flex items-center justify-center rounded-full border border-[#161616]/10 bg-[#ff922b] px-6 py-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#161616] transition hover:-translate-y-0.5 hover:bg-[#f7871d]" href={site.primaryCta.href}>
+              {site.primaryCta.label}
+            </a>
+            <button class="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#161616]/10 bg-white px-6 py-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#161616] transition hover:-translate-y-0.5 hover:bg-[#f7f3e8]" type="button" data-copy-button>
+              Copy plain summary
+            </button>
+            <a class="inline-flex items-center justify-center rounded-full border border-[#161616]/10 bg-[#161616]/4 px-6 py-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#161616] transition hover:-translate-y-0.5 hover:bg-[#161616]/8" href={site.secondaryCta.href}>
+              {site.secondaryCta.label}
+            </a>
+          </div>
+
+          <p class="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#6b655f]">
+            {site.heroNote}
+          </p>
+        </div>
+
+        <aside class="relative bg-[#161616] px-5 py-6 text-[#fcfaf4] sm:px-8 lg:px-10 lg:py-8">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-[radial-gradient(circle_at_left,transparent_0_5px,#fcfaf4_6px_7px,transparent_8px)] bg-[length:16px_28px] bg-repeat-y opacity-40"></div>
+          <p class="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-[#b6ada3]">Launch note / TXT export</p>
+          <p class="mt-3 font-display text-2xl font-bold uppercase tracking-[0.04em]">Dispatch summary</p>
+
+          <div class="mt-5 rounded-[1.5rem] border border-white/10 bg-white/6 p-4">
+            <pre class="overflow-x-auto whitespace-pre-wrap break-words font-mono text-[0.72rem] leading-7 text-[#f3ece2]" data-plain-preview>{site.plainSummaryLines.join('\n')}</pre>
+          </div>
+
+          <div class="mt-4 rounded-[1.2rem] border border-white/10 bg-white/6 px-4 py-4">
+            <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#b6ada3]">Copy status</p>
+            <p class="mt-2 text-sm leading-6 text-[#f3ece2]" data-copy-status>Ready to copy a plain-text release summary.</p>
+          </div>
+
+          <div class="mt-4 rounded-[1.2rem] border border-white/10 bg-white/6 px-4 py-4">
+            <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#b6ada3]">Support</p>
+            <a class="mt-2 inline-flex font-mono text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#ffcf99] underline decoration-[#ffcf99]/30 underline-offset-4" href={site.tertiaryCta.href}>
+              {site.tertiaryCta.label}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/dispatchTape.ts"></script>

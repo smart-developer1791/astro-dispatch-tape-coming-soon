@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<footer id="footer" class="pb-8 pt-6">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-4 rounded-[1.8rem] border border-[#161616]/10 bg-white/78 px-5 py-5 shadow-[0_20px_48px_rgba(22,22,22,0.06)] sm:grid-cols-3">
+      {site.footerItems.map((item) => (
+        <div>
+          <p class="font-mono text-[0.64rem] uppercase tracking-[0.12em] text-[#6b655f]">{item.label}</p>
+          <p class="mt-2 font-display text-lg font-bold uppercase tracking-[0.04em] text-[#161616]">{item.value}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#6b655f]">
+      Built as a practical dispatch surface with plain-text export for faster release handoff.
+    </p>
+  </div>
+</footer>

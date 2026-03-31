@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between gap-4 rounded-full border border-[#161616]/10 bg-white/78 px-4 py-3 shadow-[0_16px_44px_rgba(22,22,22,0.06)] backdrop-blur-xl">
+      <a class="inline-flex items-center gap-3" href="/" aria-label={`${site.name} home`}>
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#161616]/10 bg-[#161616] font-display text-sm font-bold uppercase tracking-[0.12em] text-[#fcfaf4]">
+          D
+        </span>
+        <span>
+          <strong class="block font-display text-sm font-bold uppercase tracking-[0.16em] text-[#161616]">{site.name}</strong>
+          <span class="block font-mono text-[0.66rem] uppercase tracking-[0.14em] text-[#6b655f]">dispatch tape</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+        {site.nav.map((item) => (
+          <a class="rounded-full px-4 py-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#6b655f] transition hover:bg-[#161616]/5 hover:text-[#161616]" href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <a class="inline-flex text-center items-center justify-center rounded-full border border-[#161616]/10 bg-[#ff922b] px-4 py-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#161616] transition hover:-translate-y-0.5 hover:bg-[#f7871d]" href={site.primaryCta.href}>
+        {site.primaryCta.label}
+      </a>
+    </div>
+  </div>
+</header>

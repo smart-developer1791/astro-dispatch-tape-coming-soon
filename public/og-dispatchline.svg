@@ -1,0 +1,16 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FCFAF4"/>
+  <rect x="72" y="72" width="1056" height="486" rx="34" fill="#FFFFFF" stroke="#DDD6C9" stroke-width="2"/>
+  <text x="132" y="160" fill="#6B655F" font-family="JetBrains Mono, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6">RELEASE DISPATCH</text>
+  <text x="132" y="254" fill="#161616" font-family="Archivo, Arial, sans-serif" font-size="74" font-weight="800">Dispatchline</text>
+  <text x="132" y="330" fill="#161616" font-family="Archivo, Arial, sans-serif" font-size="74" font-weight="800">Coming Soon</text>
+  <text x="132" y="394" fill="#6B655F" font-family="JetBrains Mono, Arial, sans-serif" font-size="28">Astro dispatch launch page.</text>
+
+  <rect x="774" y="126" width="252" height="318" rx="26" fill="#161616"/>
+  <text x="806" y="168" fill="#B6ADA3" font-family="JetBrains Mono, Arial, sans-serif" font-size="16" font-weight="700">TXT EXPORT</text>
+  <text x="806" y="218" fill="#FCFAF4" font-family="Archivo, Arial, sans-serif" font-size="34" font-weight="800">launch.txt</text>
+  <text x="806" y="272" fill="#F3ECE2" font-family="JetBrains Mono, Arial, sans-serif" font-size="18">Status: Scheduled</text>
+  <text x="806" y="304" fill="#F3ECE2" font-family="JetBrains Mono, Arial, sans-serif" font-size="18">Launch: 18 Sep 2026</text>
+  <text x="806" y="336" fill="#F3ECE2" font-family="JetBrains Mono, Arial, sans-serif" font-size="18">Mode: Plain summary</text>
+  <rect x="806" y="378" width="154" height="16" rx="8" fill="#FF922B"/>
+</svg>
